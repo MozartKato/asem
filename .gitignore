@@ -1,0 +1,168 @@
+# ASEM Assembler .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# PyInstaller
+*.manifest
+*.spec
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+
+# ASEM specific
+# Compiled binaries and object files
+*.o
+*.obj
+*.exe
+*_test
+*_final  
+*_demo
+debug_*
+test_*
+simple_*
+case_*
+descriptive*
+comprehensive_test*
+
+# Temporary files
+debug_tokens.py
+temp_*
+*.tmp
+
+# Build artifacts
+release/
+releases/
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ASEM specific
+# Compiled binaries from examples
+hello
+arithmetic
+simple
+demo
+comprehensive
+advanced
+test_*
+
+# Object files and executables
+*.o
+*.obj
+*.bin
+*.exe
+*.out
+*.app
+
+# Build outputs and releases
+releases/
+release/
+*.tar.gz
+*.zip
+*.7z
+*.rar
+asem
+asem.exe
+asem-linux-*
+asem-windows-*
+asem-macos-*
+
+# Temporary assembler files
+*.tmp
+*.temp
+*.asem.tmp
+.cache/
+
+# Logs
+*.log
+logs/
+
+# Testing and coverage
+.coverage
+htmlcov/
+.pytest_cache/
+test_output/
+test_results/
+
+# Documentation builds
+docs/_build/
+site/
+
+# Local development
+local/
+scratch/
+dev/
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# Profiling
+*.prof
+*.profile
+*.perf
+perf.data*
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Runtime files
+*.pid
+*.lock
+
+# Core dumps
+core
+core.*
+
+# Archives
+*.tar
+*.bz2
+*.xz
+*.iso
+
+# Patches
+*.patch
+*.diff

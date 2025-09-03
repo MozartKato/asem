@@ -1,0 +1,37 @@
+; advanced_demo.asem - Show off all features
+section .data
+    numbers db 1, 2, 3, 4, 5
+    result dq 0
+    counter dd 5
+
+section .text
+    global _start
+
+_start:
+    ; Initialize registers (Mixed Case Demo)
+    MOVE rax, 0          ; Sum accumulator (UPPERCASE)
+    move rbx, 0          ; Counter (lowercase)
+    Move rcx, 5          ; Loop limit (Mixed case)
+
+loop_start:
+    ; Add current number to sum
+    ADD rax, rbx         ; Add index to sum
+    INCREMENT rbx        ; Next number
+
+    ; Compare and loop
+    COMPARE rbx, rcx     ; Check if done
+    jump_less loop_start ; Continue if rbx < rcx
+
+    ; Bitwise operations
+    and rax, 0xFFFF      ; Keep lower 16 bits
+    or rax, 0x10000      ; Set bit 16
+
+    ; Stack demonstration
+    push_all             ; Save all registers
+    move rax, 999        ; Change rax
+    pop_all              ; Restore all
+
+    ; Final result: should be 0+1+2+3+4 = 10
+    move rdi, rax        ; Exit with sum
+    move rax, 60         ; sys_exit
+    syscall

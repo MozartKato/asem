@@ -1,0 +1,13 @@
+; Simple arithmetic example
+section .text
+    global _start
+
+_start:
+    mov rax, 10         ; load 10 into rax
+    mov rdi, 5          ; load 5 into rdi
+    ; In a real implementation, we would add more arithmetic operations
+    
+    ; Exit
+    mov rax, 60         ; sys_exit
+    mov rdi, 0          ; exit status  
+    syscall

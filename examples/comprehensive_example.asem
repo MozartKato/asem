@@ -1,0 +1,31 @@
+; comprehensive_example.asem - Demonstrate all capabilities
+section .data
+    number1 dd 10
+    number2 dd 5
+    result dd 0
+
+section .text
+    global _start
+
+_start:
+    ; Arithmetic operations (case insensitive demo)
+    MOVE rax, [number1]    ; Load first number (UPPERCASE)
+    move rbx, [number2]    ; Load second number (lowercase)  
+    Add rax, rbx           ; Add them (Mixed case)
+    MOVE [result], rax     ; Store result
+
+    ; Stack operations
+    push rax               ; Save result on stack
+    increment rax          ; Modify in register
+    decrement rax          ; Back to original
+    pop rbx                ; Get from stack, should equal rax
+
+    ; Bitwise operations
+    and rax, 0xFF          ; Keep only lower 8 bits
+    or rax, 0x100          ; Set bit 8
+    exclusive_or rbx, rbx  ; Clear rbx
+
+    ; System call to exit with our result
+    move rax, 60           ; sys_exit
+    move rdi, 15           ; Should exit with code 15 (10+5)
+    syscall

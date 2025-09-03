@@ -1,0 +1,42 @@
+; Advanced ASEM example showing expanded instruction set
+; This demonstrates the more complete assembler functionality
+
+SECTION .data
+    number1 dd 10
+    number2 dd 5
+    result dd 0
+    message db 'Advanced Demo', 10, 0
+
+SECTION .text
+    global _start
+
+_start:
+    ; Demonstrate arithmetic operations
+    move rax, 20
+    move rbx, 5
+    
+    ; Basic arithmetic
+    add rax, 10              ; rax = 30
+    subtract rax, 5          ; rax = 25  
+    increment rax            ; rax = 26
+    decrement rax            ; rax = 25
+    
+    ; Bitwise operations
+    move rcx, 15             ; Load 15 (binary: 1111)
+    and rcx, 7               ; rcx = 7 (binary: 0111)
+    or rcx, 8                ; rcx = 15 (binary: 1111)
+    exclusive_or rax, rax    ; Zero out rax
+    
+    ; Stack operations
+    push rbx                 ; Save rbx on stack
+    move rbx, 100           
+    pop rbx                  ; Restore rbx (should be 5)
+    
+    ; Comparison and test
+    compare rbx, 5           ; Compare rbx with 5
+    test rax, rax           ; Test if rax is zero
+    
+    ; Exit program
+    move rax, 60             ; sys_exit
+    move rdi, rbx           ; Exit with rbx value (5)
+    syscall

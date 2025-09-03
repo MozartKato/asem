@@ -1,0 +1,35 @@
+; Example showing various ASEM features
+; This demonstrates data declarations, labels, and different instructions
+
+section .data
+    ; String data
+    hello_msg db 'ASEM Assembler Works!', 10, 0
+    
+    ; Numeric data
+    number1 dd 100
+    number2 dd 200
+    result  dd 0
+    
+    ; Array data
+    array db 1, 2, 3, 4, 5, 0
+
+section .text
+    global _start
+
+_start:
+    ; Display message using write system call
+    move rax, 1          ; sys_write
+    move rdi, 1          ; stdout
+    move rsi, hello_msg  ; message address
+    move rdx, 22         ; message length
+    syscall
+    
+    ; Simple arithmetic demonstration
+    move rax, 42         ; Load first number
+    move rdi, 8          ; Load second number
+    ; In real implementation: add rax, rdi
+    
+    ; Exit with status code showing successful execution
+    move rax, 60         ; sys_exit
+    move rdi, 0          ; success status
+    syscall

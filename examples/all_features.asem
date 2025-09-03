@@ -1,0 +1,53 @@
+; Comprehensive ASEM example
+; Shows various features of the assembler
+
+section .data
+    ; String constants
+    banner db '=== ASEM Assembler Demo ===', 10, 0
+    success_msg db 'Program executed successfully!', 10, 0
+    
+    ; Numeric data in different formats
+    decimal_num dd 12345            ; Decimal number
+    hex_num     dd 0xABCD           ; Hexadecimal number  
+    binary_num  dd 0b11010010       ; Binary number
+    
+    ; Character and byte arrays
+    byte_array  db 1, 2, 3, 4, 5, 6, 7, 8, 0
+    char_string db 'ASEM', 0
+
+section .bss
+    ; Uninitialized data section (placeholder)
+    ; buffer resb 64
+
+section .text
+    global _start
+
+_start:
+    ; Print banner
+    mov rax, 1              ; sys_write system call
+    mov rdi, 1              ; file descriptor (stdout)
+    mov rsi, banner         ; buffer to write
+    mov rdx, 28             ; number of bytes
+    syscall                 ; call kernel
+    
+    ; Demonstrate data loading
+    mov rax, decimal_num    ; Load address (simplified)
+    mov rdi, hex_num        ; Load another address
+    mov rsi, binary_num     ; Load third address
+    
+    ; Simulate some processing
+    mov rax, 100            ; Load immediate value
+    mov rdi, 200            ; Load another immediate
+    ; In full implementation: add rax, rdi
+    
+    ; Print success message
+    mov rax, 1              ; sys_write
+    mov rdi, 1              ; stdout
+    mov rsi, success_msg    ; success message
+    mov rdx, 32             ; length
+    syscall
+    
+    ; Exit successfully
+    mov rax, 60             ; sys_exit system call
+    mov rdi, 0              ; exit status (success)
+    syscall                 ; call kernel

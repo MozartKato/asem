@@ -1,0 +1,26 @@
+; Example showing descriptive instruction keywords
+; This demonstrates the more readable ASEM syntax
+
+section .data
+    counter dd 0
+    message db 'Counter demo', 10, 0
+
+section .text
+    global _start
+
+_start:
+    ; Load initial value
+    move rax, 5
+    
+    ; Demonstrate increment and decrement
+    increment rax       ; rax = 6
+    increment rax       ; rax = 7
+    decrement rax       ; rax = 6
+    
+    ; Exit with the counter value
+    move rdi, rax       ; Use counter as exit code
+    move rax, 60        ; sys_exit
+    syscall
+    
+    ; This should never execute
+    halt

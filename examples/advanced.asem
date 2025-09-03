@@ -1,0 +1,31 @@
+; Advanced example with loops and conditionals
+; Demonstrates more complex ASEM syntax
+
+section .data
+    numbers db 1, 2, 3, 4, 5, 0    ; Array of numbers ending with 0
+    result  db 0                    ; Storage for result
+
+section .text
+    global _start
+
+_start:
+    mov rax, 0          ; Initialize sum to 0
+    mov rsi, numbers    ; Point to start of array
+    
+loop_start:
+    mov dl, [rsi]       ; Load byte from array (this is simplified)
+    cmp dl, 0           ; Compare with 0 (end marker)
+    je loop_end         ; Jump if equal (end of array)
+    
+    add rax, rdx        ; Add current number to sum (simplified)
+    inc rsi             ; Move to next number
+    jmp loop_start      ; Jump back to start of loop
+    
+loop_end:
+    ; Store result (simplified)
+    mov [result], al    ; Store low byte of sum
+    
+    ; Exit program
+    mov rax, 60         ; sys_exit
+    mov rdi, 0          ; exit status
+    syscall
